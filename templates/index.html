@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VisionAI — Image Caption Generator</title>
+    <meta name="description"
+          content="Generate natural-language image captions using a CNN-LSTM deep learning model.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="navbar">
+        <a class="brand" href="{{ url_for('index') }}">
+            <span class="brand-icon">V</span>
+            <span>Vision<span class="brand-accent">AI</span></span>
+        </a>
+
+        <div class="nav-label">
+            <span class="status-dot"></span>
+            CNN-LSTM ENGINE
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="hero">
+            <div class="eyebrow">
+                <span>✦</span> COMPUTER VISION, SIMPLIFIED
+            </div>
+
+            <h1>Give your images<br>
+                <span class="gradient-text">a voice.</span>
+            </h1>
+
+            <p class="hero-description">
+                Turn visual moments into meaningful words.
+                Upload an image and let AI describe what it sees.
+            </p>
+        </section>
+
+        <section class="workspace">
+            <div class="section-heading">
+                <div>
+                    <span class="step-label">01 / INPUT</span>
+                    <h2>Upload your image</h2>
+                </div>
+                <span class="format-label">JPG · PNG · WEBP · MAX 10 MB</span>
+            </div>
+
+            {% if error %}
+                <div class="error-message" role="alert">
+                    <span>!</span> {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST"
+                  enctype="multipart/form-data"
+                  id="caption-form">
+
+                <label class="upload-zone" id="upload-zone" for="image-input">
+                    <input
+                        id="image-input"
+                        type="file"
+                        name="image"
+                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                        required
+                    >
+
+                    <div class="upload-content" id="upload-content">
+                        <div class="upload-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.6"
+                                 aria-hidden="true">
+                                <path d="M12 16V4m0 0L7 9m5-5 5 5"/>
+                                <path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/>
+                            </svg>
+                        </div>
+
+                        <h3>Drop your image here</h3>
+                        <p>or <span class="browse-link">browse files</span>
+                            from your computer</p>
+                        <span class="upload-hint">
+                            Your image is processed by the local AI model
+                        </span>
+                    </div>
+
+                    <div class="preview-container" id="preview-container"
+                         hidden>
+                        <img id="image-preview" alt="Selected image preview">
+                        <div class="preview-overlay">
+                            <span id="selected-filename"></span>
+                            <span class="change-image">Change image</span>
+                        </div>
+                    </div>
+                </label>
+
+                <button class="generate-button" type="submit"
+                        id="generate-button">
+                    <span id="button-text">Generate caption</span>
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                </button>
+            </form>
+        </section>
+
+        {% if caption and image_url %}
+        <section class="result-section" id="result">
+            <div class="section-heading">
+                <div>
+                    <span class="step-label">02 / AI OUTPUT</span>
+                    <h2>Your image, interpreted</h2>
+                </div>
+                <span class="result-badge">
+                    <span class="status-dot"></span> COMPLETE
+                </span>
+            </div>
+
+            <div class="result-card">
+                <div class="result-image">
+                    <img src="{{ image_url }}" alt="Uploaded image">
+                </div>
+
+                <div class="result-content">
+                    <div class="result-overline">
+                        <span class="sparkle">✦</span>
+                        GENERATED DESCRIPTION
+                    </div>
+
+                    <p class="caption-text" id="caption-text">
+                        {{ caption }}
+                    </p>
+
+                    <div class="result-divider"></div>
+
+                    <div class="result-footer">
+                        <span class="model-tag">CNN + LSTM</span>
+                        <button class="copy-button" id="copy-button"
+                                type="button">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.7"
+                                 aria-hidden="true">
+                                <rect x="8" y="8" width="12" height="12"
+                                      rx="2"/>
+                                <path d="M16 8V5a2 2 0 0 0-2-2H5
+                                         a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+                            </svg>
+                            <span>Copy caption</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+
+        <section class="features">
+            <article class="feature">
+                <div class="feature-icon">◈</div>
+                <h3>Visual understanding</h3>
+                <p>Xception extracts image features for the caption model.</p>
+            </article>
+
+            <article class="feature">
+                <div class="feature-icon">⌘</div>
+                <h3>Natural descriptions</h3>
+                <p>An LSTM network predicts words to form a sentence.</p>
+            </article>
+
+            <article class="feature">
+                <div class="feature-icon">◎</div>
+                <h3>Simple workflow</h3>
+                <p>Upload an image and view the generated caption.</p>
+            </article>
+        </section>
+
+        <footer class="footer">
+            <a class="brand footer-brand" href="{{ url_for('index') }}">
+                <span class="brand-icon">V</span>
+                <span>Vision<span class="brand-accent">AI</span></span>
+            </a>
+            <p>Built with Python, Flask &amp; Deep Learning</p>
+            <span class="footer-year">IMAGE INTELLIGENCE</span>
+        </footer>
+    </main>
+
+    <script>
+        const input = document.getElementById("image-input");
+        const zone = document.getElementById("upload-zone");
+        const preview = document.getElementById("image-preview");
+        const previewContainer = document.getElementById("preview-container");
+        const uploadContent = document.getElementById("upload-content");
+        const filename = document.getElementById("selected-filename");
+        const form = document.getElementById("caption-form");
+        const button = document.getElementById("generate-button");
+        const buttonText = document.getElementById("button-text");
+
+        let previewUrl = null;
+
+        function showFile(file) {
+            if (!file) return;
+
+            const allowed = ["image/jpeg", "image/png", "image/webp"];
+
+            if (!allowed.includes(file.type)) {
+                alert("Please select a JPG, PNG, or WEBP image.");
+                input.value = "";
+                return;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                alert("Image size must be 10 MB or less.");
+                input.value = "";
+                return;
+            }
+
+            if (previewUrl) URL.revokeObjectURL(previewUrl);
+
+            previewUrl = URL.createObjectURL(file);
+            preview.src = previewUrl;
+            filename.textContent = file.name;
+            previewContainer.hidden = false;
+            uploadContent.hidden = true;
+            zone.classList.add("has-image");
+        }
+
+        input.addEventListener("change", () => {
+            showFile(input.files[0]);
+        });
+
+        ["dragenter", "dragover"].forEach(eventName => {
+            zone.addEventListener(eventName, event => {
+                event.preventDefault();
+                zone.classList.add("dragging");
+            });
+        });
+
+        ["dragleave", "drop"].forEach(eventName => {
+            zone.addEventListener(eventName, event => {
+                event.preventDefault();
+                zone.classList.remove("dragging");
+            });
+        });
+
+        zone.addEventListener("drop", event => {
+            const file = event.dataTransfer.files[0];
+
+            if (!file) return;
+
+            const transfer = new DataTransfer();
+            transfer.items.add(file);
+            input.files = transfer.files;
+            showFile(file);
+        });
+
+        form.addEventListener("submit", event => {
+            if (!input.files.length) {
+                event.preventDefault();
+                alert("Please select an image first.");
+                return;
+            }
+
+            button.disabled = true;
+            buttonText.textContent = "Generating caption...";
+        });
+
+        const copyButton = document.getElementById("copy-button");
+
+        if (copyButton) {
+            copyButton.addEventListener("click", async () => {
+                const caption = document.getElementById("caption-text")
+                    .textContent.trim();
+
+                try {
+                    await navigator.clipboard.writeText(caption);
+                    copyButton.querySelector("span").textContent = "Copied!";
+
+                    setTimeout(() => {
+                        copyButton.querySelector("span").textContent =
+                            "Copy caption";
+                    }, 1800);
+                } catch {
+                    alert("Copy failed. Please select and copy the caption.");
+                }
+            });
+        }
+    </script>
+</body>
+</html>
