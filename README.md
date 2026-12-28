@@ -13,6 +13,10 @@ A deep-learning application that generates natural-language descriptions for upl
 - **Portfolio:** [imran-hasan-badhon-portfolio.onrender.com](https://imran-hasan-badhon-portfolio.onrender.com)
 - **LinkedIn:** [Imran Hasan Badhon](https://www.linkedin.com/in/imran-hasan-b4a4921a7/)
 
+## Demo Preview
+
+![Sample image used for image-captioning demonstration](https://raw.githubusercontent.com/imranbrand/cnn-lstm-image-caption-generator/main/example.jpg)
+
 ## Contents
 
 - [Overview](#overview)
