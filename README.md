@@ -1,73 +1,117 @@
-# CNN-LSTM Image Caption Generator
+# Image Caption Generator Using CNN-LSTM
 
-A deep-learning application that generates natural-language captions for uploaded images using a CNN-based visual feature extractor and an LSTM-based sequence model.
+A deep-learning application that generates natural-language descriptions for uploaded images by combining convolutional visual feature extraction with an LSTM-based sequence decoder.
 
-**Author:** Imran Hasan Badhon  
-**Portfolio:** https://imran-hasan-badhon-portfolio.onrender.com  
-**GitHub:** https://github.com/imranbrand
+**Developed by Imran Hasan Badhon**
 
-## Project Overview
+<p>
+  <a href="https://github.com/imranbrand"><img src="https://img.shields.io/badge/GitHub-imranbrand-181717?logo=github" alt="GitHub"></a>
+  <a href="https://www.python.org/downloads/release/python-3100/"><img src="https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white" alt="Python 3.10"></a>
+  <img src="https://img.shields.io/badge/Deep%20Learning-CNN%20%2B%20LSTM-6A5ACD" alt="CNN and LSTM">
+</p>
 
-The project explores an image-captioning pipeline that connects computer vision with natural-language generation:
+- **Portfolio:** [imran-hasan-badhon-portfolio.onrender.com](https://imran-hasan-badhon-portfolio.onrender.com)
+- **LinkedIn:** [Imran Hasan Badhon](https://www.linkedin.com/in/imran-hasan-b4a4921a7/)
 
-1. An input image is provided through a web interface.
-2. A convolutional neural network extracts visual features.
-3. An LSTM-based decoder generates a textual description.
-4. The generated caption is displayed to the user.
+## Contents
 
-## Key Features
+- [Overview](#overview)
+- [How It Works](#how-it-works)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Model Files](#model-files)
+- [Research Context](#research-context)
+- [Limitations](#limitations)
 
-- Upload an image through a Flask web interface.
-- Generate a caption using a trained deep-learning model.
-- Display the generated text in the application.
-- Keep model and feature artifacts under Git LFS where configured.
+## Overview
+
+Image captioning connects computer vision and natural-language generation. This project takes an image as input, extracts visual information, and uses a trained sequence model to produce a text caption.
+
+## How It Works
+
+1. **Image input:** The user selects an image through the Flask interface.
+2. **Preprocessing:** The image is prepared for the visual feature extractor.
+3. **Feature extraction:** A CNN/Xception-based network encodes visual information.
+4. **Caption generation:** An LSTM decoder predicts a sequence of words using the extracted features and tokenizer.
+5. **Output:** The generated caption is displayed in the web application.
+
+## Features
+
+- Image upload through a Flask web interface.
+- CNN/Xception-based visual feature extraction.
+- LSTM-based sequential caption generation.
+- Display of generated captions in the application.
+- Separate model and tokenizer artifacts.
 
 ## Technology Stack
 
-- Python 3.10
-- TensorFlow / Keras
-- CNN / Xception-based visual feature extraction
-- LSTM sequence modelling
-- Flask
-- NumPy
-- Pillow
+| Area | Technologies |
+|---|---|
+| Language | Python 3.10 |
+| Deep learning | TensorFlow, Keras |
+| Computer vision | CNN / Xception |
+| Sequence modelling | LSTM |
+| Web application | Flask |
+| Supporting libraries | NumPy, Pillow |
 
-## Local Setup
+## Requirements
 
-Use Python 3.10 for the environment.
+- Python **3.10**
+- pip
+- Git
+- Git LFS, if the repository uses LFS-managed model assets
+
+## Installation
+
+Run these commands in PowerShell from the folder where you want to keep the project:
 
 ```powershell
+git clone https://github.com/imranbrand/cnn-lstm-image-caption-generator.git
+cd cnn-lstm-image-caption-generator
+
 py -3.10 -m venv .venv
 .venv\Scripts\Activate.ps1
+
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+
 python app.py
 ```
 
-Open the local address printed by Flask in your terminal.
+Open the local URL printed in the terminal by Flask.
 
-## Model and Large Files
+If PowerShell blocks virtual-environment activation, use this command for the current terminal session and activate again:
 
-Some model or feature files may be stored with Git LFS. Install Git LFS before cloning/downloading LFS-managed assets:
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.venv\Scripts\Activate.ps1
+```
+
+## Model Files
+
+Some model or feature artifacts may be managed with Git LFS. If so, install Git LFS and retrieve the stored files:
 
 ```bash
 git lfs install
 git lfs pull
 ```
 
-The trained model and tokenizer must match the versions expected by the application. Check the repository's model files and configuration before inference.
+The trained model, tokenizer, and preprocessing configuration must be compatible with one another. Keep the expected filenames and paths consistent with the application code.
 
 ## Research Context
 
-This project is related to my academic work on **Image Caption Generator Using CNN-LSTM**, exploring visual feature extraction, sequence generation, and automatic image description.
+This project is associated with my academic work, **Image Caption Generator Using CNN-LSTM**, and explores visual feature extraction, sequence modelling, and automatic image description.
 
-## Author & Links
+## Limitations
 
-- **Imran Hasan Badhon**
-- Portfolio: https://imran-hasan-badhon-portfolio.onrender.com
-- LinkedIn: https://www.linkedin.com/in/imran-hasan-b4a4921a7/
-- GitHub: https://github.com/imranbrand
+Generated captions can omit details or describe an image inaccurately. This project is an academic and portfolio demonstration, not a system for safety-critical image interpretation.
 
-## Disclaimer
+## Author
 
-This repository is an academic and portfolio project. Generated captions may be incomplete or inaccurate and should not be treated as authoritative descriptions.
+**Imran Hasan Badhon**
+
+- [Portfolio](https://imran-hasan-badhon-portfolio.onrender.com)
+- [LinkedIn](https://www.linkedin.com/in/imran-hasan-b4a4921a7/)
+- [GitHub](https://github.com/imranbrand)
